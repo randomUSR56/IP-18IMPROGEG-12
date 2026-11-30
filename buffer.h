@@ -14,6 +14,7 @@ typedef struct
 
 int buffer_init(Buffer *b, size_t capacity);
 int buffer_push(Buffer *b, unsigned char byte);
+void buffer_shrink(Buffer *b);
 void buffer_free(Buffer *b);
 
 #endif

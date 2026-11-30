@@ -40,6 +40,18 @@ int buffer_push(Buffer *b, unsigned char byte)
     return 0;
 }
 
+void buffer_shrink(Buffer *b)
+{
+    unsigned char *tmp = realloc(b->data, b->size * sizeof *tmp);
+    if (NULL == tmp)
+    {
+        return; // old block is still valid, keep it
+    }
+
+    b->data = tmp;
+    b->capacity = b->size;
+}
+
 void buffer_free(Buffer *b)
 {
     free(b->data);

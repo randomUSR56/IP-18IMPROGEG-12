@@ -37,5 +37,20 @@ int read_file(const char *path, Buffer *out)
     }
 
     fclose(file);
+
+    if (0 == out->size)
+    {
+        fprintf(stderr, "%s: ures fajl\n", path);
+        buffer_free(out);
+        return -1;
+    }
+
+    if (buffer_push(out, '\0') != 0)
+    {
+        buffer_free(out);
+        return -1;
+    }
+
+    buffer_shrink(out);
     return 0;
 }
