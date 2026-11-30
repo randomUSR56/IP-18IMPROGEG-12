@@ -1,8 +1,7 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-#define BUF_INIT_SIZE 16
+#include "buffer.h"
+#include "fileio.h"
 
 int main(int argc, char *argv[])
 {
@@ -12,22 +11,12 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    FILE *file = fopen(argv[1], "r");
-    if (NULL == file)
+    Buffer input;
+    if (read_file(argv[1], &input) != 0)
     {
-        perror(argv[1]);
         return 1;
     }
-    
-    char *buffer = malloc(BUF_INIT_SIZE * sizeof(*buffer));
-    int c;
-    while ((c = fgetc(file)) != EOF)
-    {
-        unsigned char byte = (unsigned char)c;
-    }
-    
-    
-    
 
+    buffer_free(&input);
     return 0;
 }

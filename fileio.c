@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+#include "fileio.h"
+
+int read_file(const char *path, Buffer *out)
+{
+    FILE *file = fopen(path, "rb");
+    if (NULL == file)
+    {
+        perror(path);
+        return -1;
+    }
+
+    if (buffer_init(out, BUF_INIT_SIZE) != 0)
+    {
+        fclose(file);
+        return -1;
+    }
+
+    int c;
+    while ((c = fgetc(file)) != EOF)
+    {
+        if (buffer_push(out, (unsigned char)c) != 0)
+        {
+            buffer_free(out);
+            fclose(file);
+            return -1;
+        }
+    }
+
+    if (ferror(file))
+    {
+        perror(path);
+        buffer_free(out);
+        fclose(file);
+        return -1;
+    }
+
+    fclose(file);
+    return 0;
+}
