@@ -47,7 +47,7 @@ typedef struct Position
     starting.x = x;
     starting.y = y;
 
-    for (size_t i = 0; i < length; i++)
+    for (int i = 0; i < length; i++)
     {
         draw_char((starting.x + i), starting.y, c, color);
     }
@@ -70,7 +70,7 @@ typedef struct Position
     starting.x = x;
     starting.y = y;
 
-    for (size_t i = 0; i < length; i++)
+    for (int i = 0; i < length; i++)
     {
         draw_char(starting.x, (starting.y + i), c, color);
     }
@@ -226,7 +226,7 @@ int main(void)
         // print_at(2, 2, "Ball position   x, y: %3d, %3d", ball.pos.x, ball.pos.y);
         // print_at(2, 3, "Window width, height: %3d, %3d", screenWidth, screenHeight);
 
-        sleep_ms(30); // Control animation speed (1000ms = 1 second)
+        sleep_ms(60); // Control animation speed (1000ms = 1 second)
     }
 
     return 0;
