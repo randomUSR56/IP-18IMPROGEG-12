@@ -6,7 +6,7 @@
 #include "keyboard_listener.h"
 #include "terminal_draw.h"
 
-int collision_detected()
+int collision_detected(void)
 {
     return 0;
 }

@@ -15,7 +15,7 @@
 #define NUM_COLORS 8
 
 // Clears the terminal screen
-void clear_screen() {
+void clear_screen(void) {
     #ifdef _WIN32
         system("cls");
     #else

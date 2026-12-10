@@ -15,7 +15,7 @@ typedef enum Color {
 #define NUM_COLORS 8
 
 // Clears the terminal screen
-void clear_screen();
+void clear_screen(void);
 
 // Gets terminal dimensions
 void get_screen_size(int *width, int *height);
