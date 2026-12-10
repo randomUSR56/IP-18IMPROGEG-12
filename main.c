@@ -42,7 +42,9 @@ int main(void)
     }
     while(!collision_detected());
 
-    
+    clear_screen();
+    print_at((terminal_width/2), (terminal_height/2), "Game over, man!");
+    sleep_ms(300);
 
     return 0;
 }
