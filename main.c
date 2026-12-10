@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "falcon.h"
+#include "keyboard_listener.h"
+#include "terminal_draw.h"
+
+int collision_detected()
+{
+    return 0;
+}
+
+int main(void)
+{
+    // start listening on input
+    Action *action = malloc(sizeof (Action));
+    start_keyboard_listener_async(action);
+
+    // get screen dimensions
+    int terminal_height;
+    int terminal_width;
+
+    int *terminal_width_p = &terminal_width;
+    int *terminal_height_p = &terminal_height;
+
+    get_screen_size(terminal_width_p, terminal_height_p);
+
+    // set mfalcon
+    int start_x = (terminal_width/2);
+    const int start_y = (terminal_height);
+
+    Ship mfalcon = { .position.x = start_x, .position.y =  start_y };
+    Ship *mfalcon_p = &mfalcon;
+
+    do
+    {
+        clear_screen();
+        draw_mfalcon(mfalcon_p);
+        // draw asteroids
+        sleep_ms(30);
+    }
+    while(!collision_detected());
+
+    
+
+    return 0;
+}
