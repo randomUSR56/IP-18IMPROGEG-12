@@ -54,3 +54,29 @@ int read_file(const char *path, Buffer *out)
     buffer_shrink(out);
     return 0;
 }
+
+long file_size(const char *path)
+{
+    FILE *file = fopen(path, "rb");
+    if (NULL == file)
+    {
+        perror(path);
+        return -1;
+    }
+
+    if (fseek(file, 0, SEEK_END) != 0)
+    {
+        perror(path);
+        fclose(file);
+        return -1;
+    }
+
+    long size = ftell(file);
+    if (size < 0)
+    {
+        perror(path);
+    }
+
+    fclose(file);
+    return size;
+}
