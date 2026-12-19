@@ -50,7 +50,7 @@ int main(void)
         if (update_asteroids(asteroids_p) != 0)
             break;
         move_draw_asteroids(asteroids_p);
-        sleep_ms(30);
+        sleep_ms(90);
     }
     while(!check_collision(mfalcon_p, asteroids_p));
 
