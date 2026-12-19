@@ -1,15 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "falcon.h"
 #include "keyboard_listener.h"
 #include "terminal_draw.h"
-
-int collision_detected(void)
-{
-    return 0;
-}
+#include "asteroid.h"
 
 int main(void)
 {
@@ -34,20 +31,34 @@ int main(void)
     Ship mfalcon = { .position.x = start_x, .position.y =  start_y };
     Ship *mfalcon_p = &mfalcon;
 
+    Asteroids asteroids;
+    Asteroids *asteroids_p = &asteroids;
+    if (init_asteroids(asteroids_p) != 0)
+    {
+        fprintf(stderr, "Failed to allocate asteroids\n");
+        return EXIT_FAILURE;
+    }
+
+    srand(time(NULL));
+
     do
     {
         clear_screen();
         move_ship(mfalcon_p, action);
         *action = None; // consume the key so the ship moves once per press
         draw_mfalcon(mfalcon_p);
-        // draw asteroids
+        if (update_asteroids(asteroids_p) != 0)
+            break;
+        move_draw_asteroids(asteroids_p);
         sleep_ms(30);
     }
-    while(!collision_detected());
+    while(!check_collision(mfalcon_p, asteroids_p));
 
     clear_screen();
     print_at((terminal_width/2), (terminal_height/2), "Game over, man!");
     sleep_ms(300);
 
+    destroy_asteroids(asteroids_p);
+    free(action);
     return 0;
 }
