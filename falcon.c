@@ -1,5 +1,6 @@
 #include "falcon.h"
 #include "terminal_draw.h"
+#include "keyboard_listener.h"
 
 #include <time.h>
 #include <stdlib.h>
@@ -28,3 +29,14 @@ void draw_mfalcon(Ship * falcon)
     draw_char(falcon->position.x + 3, falcon->position.y - 1, thrust, thrustcolor);
 }
 
+void move_ship(Ship *falcon, const Action *action)
+{
+    int width, height;
+    get_screen_size(&width, &height);
+
+    // the sprite spans x .. x + 4
+    if (*action == MoveLeft && falcon->position.x > 0)
+        falcon->position.x--;
+    else if (*action == MoveRight && falcon->position.x + 4 < width - 1)
+        falcon->position.x++;
+}

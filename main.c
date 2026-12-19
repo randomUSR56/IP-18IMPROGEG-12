@@ -15,6 +15,7 @@ int main(void)
 {
     // start listening on input
     Action *action = malloc(sizeof (Action));
+    *action = None;
     start_keyboard_listener_async(action);
 
     // get screen dimensions
@@ -36,6 +37,8 @@ int main(void)
     do
     {
         clear_screen();
+        move_ship(mfalcon_p, action);
+        *action = None; // consume the key so the ship moves once per press
         draw_mfalcon(mfalcon_p);
         // draw asteroids
         sleep_ms(30);
