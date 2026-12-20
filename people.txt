@@ -1,0 +1,211 @@
+Nagy 164 Albert
+FUNCTIONAL
+Figura Kinga
+CALISTHENICS
+Kiss 371 Salamon
+SOCIALITE
+Toka Szilard
+POWERLIFTER
+Zsigmond Tamas
+CALISTHENICS
+Nagy 77 Anna
+BODYBUILDER
+Mikulas Jeno
+CROSSFITTER
+Toth 19 Marta
+CARDIO
+Telek Endre
+REHABBER
+Toth 202 Andras
+OLYMPIC
+Szalai 505 Agnes
+CALISTHENICS
+Varga 888 Zsombor
+POWERLIFTER
+Kalman 707 Kitti
+SOCIALITE
+Bodnar 808 Bence
+BODYBUILDER
+Ban 909 Janos
+CROSSFITTER
+Szanto 155 Laura
+CARDIO
+Marton 101 Gabor
+REHABBER
+Czirjak Richard
+FUNCTIONAL
+Nagy 164 Albert
+OLYMPIC
+Varga 404 Adam
+CALISTHENICS
+Gombos 110 Eszter
+POWERLIFTER
+Molnar 220 Zoltan
+SOCIALITE
+Kovacs 555 Dora
+BODYBUILDER
+Mezei 808 Richard
+CROSSFITTER
+Feher 333 Norbert
+CARDIO
+Simon 100 Karoly
+REHABBER
+Eva 606 Gergo
+FUNCTIONAL
+Olah 707 Orsolya
+OLYMPIC
+Cseh 111 Gabor
+CALISTHENICS
+Puskas 800 Laszlo
+POWERLIFTER
+Papp 900 Aron
+SOCIALITE
+Veress 101 Kata
+BODYBUILDER
+Berecz 299 Zoltan
+CROSSFITTER
+Katona 120 Roland
+CARDIO
+Sipos 130 Viktoria
+REHABBER
+Nemeth 140 Balazs
+FUNCTIONAL
+Bognar 150 Csaba
+OLYMPIC
+Meszáros 160 Reka
+CALISTHENICS
+Jakab 170 Balint
+POWERLIFTER
+Gazdag 180 Tamas
+SOCIALITE
+Horvath 190 Anna
+BODYBUILDER
+Toth 210 David
+CROSSFITTER
+Kiss 220 Sara
+CARDIO
+Nagy 230 Zsolt
+REHABBER
+Szabo 240 Eszter
+FUNCTIONAL
+Kovacs 250 Lajos
+OLYMPIC
+Pinter 260 Marton
+CALISTHENICS
+Farkas 270 Mate
+POWERLIFTER
+Balogh 280 Kata
+SOCIALITE
+Varga 290 Bela
+BODYBUILDER
+Pal 300 Zsuzsanna
+CROSSFITTER
+Gaspar 310 Peter
+CARDIO
+Illes 320 Balint
+REHABBER
+Lakatos 330 Agnes
+FUNCTIONAL
+Major 340 Reka
+OLYMPIC
+Veres 350 Attila
+CALISTHENICS
+Novak 360 David
+POWERLIFTER
+Veg 370 Zoltan
+SOCIALITE
+Molnar 380 Bianka
+BODYBUILDER
+Torok 390 Lilla
+CROSSFITTER
+Bekesi 400 Endre
+CARDIO
+Racz 550 Petra
+REHABBER
+Horvath 110 Arpad
+FUNCTIONAL
+Telek 601 Endre
+OLYMPIC
+Juhasz 870 Balazs
+CALISTHENICS
+Zsigmond 115 Tamas
+POWERLIFTER
+Pasztor 713 Reka
+SOCIALITE
+Pinter 455 Gabor
+BODYBUILDER
+Hegedus 999 Mate
+CROSSFITTER
+Szabo 100 Erika
+CARDIO
+Denes 122 Levente
+REHABBER
+Majoros 222 Istvan
+FUNCTIONAL
+Farkas 177 Pal
+OLYMPIC
+Lakatos 222 Bence
+CALISTHENICS
+Fekete 444 Attila
+POWERLIFTER
+Balint 555 Orsolya
+SOCIALITE
+Kiraly 788 Janos
+BODYBUILDER
+Antal 211 Mark
+CROSSFITTER
+Novak 333 Lili
+CARDIO
+Balogh 111 Soma
+REHABBER
+Vago 144 Zsuzsa
+FUNCTIONAL
+Zold 515 Fanni
+OLYMPIC
+Szucs 111 Peter
+CALISTHENICS
+Takacs 990 Monika
+POWERLIFTER
+Fuzy 109 Daniel
+SOCIALITE
+Levai 233 Krisztina
+BODYBUILDER
+Fodor 111 Balint
+CROSSFITTER
+Gulyas 200 Cecilia
+CARDIO
+Vincze 313 Zsolt
+REHABBER
+Csernus 606 Gergely
+FUNCTIONAL
+Toth 202 Andras
+OLYMPIC
+Szalai 505 Agnes
+CALISTHENICS
+Varga 888 Zsombor
+POWERLIFTER
+Kalman 707 Kitti
+SOCIALITE
+Bodnar 808 Bence
+BODYBUILDER
+Ban 909 Janos
+CROSSFITTER
+Szanto 155 Laura
+CARDIO
+Marton 101 Gabor
+REHABBER
+Czirjak 202 Richard
+CALISTHENICS
+Figura Kinga
+POWERLIFTER
+Toka Szilard
+SOCIALITE
+Kiss 371 Salamon
+BODYBUILDER
+Nagy 777 Anna
+CROSSFITTER
+Mikulas Jeno
+CARDIO
+Toth 199 Marta
+REHABBER
+Sarkozi 421 Virag
