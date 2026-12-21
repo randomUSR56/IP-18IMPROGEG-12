@@ -7,15 +7,9 @@
 #include <string.h>
 #include <stdio.h>
 
-typedef struct
-{
-    char *buf;
-    int capacity;
-    int usage;
-} Buffer;
+#include "person.h"
 
-int read_database(FILE *data);
-int grow_buffer(Buffer *buffer);
-int free_buffer(Buffer *buffer);
+/* Reads name/type line pairs from data into people. Returns 0 on success. */
+int read_database(FILE *data, People *people);
 
 #endif

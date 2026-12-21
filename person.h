@@ -5,6 +5,9 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
+
+#define TYPE_COUNT 9
 
 typedef enum
 {
@@ -34,6 +37,10 @@ typedef struct
 
 int init_people(People *people);
 int grow_people(People *people);
+int add_person(People *people, const char *name, Type type);
 int free_people(People *people);
+
+int type_from_string(const char *str, Type *type);
+const char *type_to_string(Type type);
 
 #endif

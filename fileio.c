@@ -1,47 +1,56 @@
 #include "fileio.h"
 
-int read_database(FILE *data)
+/* Reads one line (without the line ending) into line. Returns 0 on success. */
+static int read_line(FILE *data, char *line, int size)
 {
-    Buffer *buffer_p = malloc(CHAR_COUNT);
-    if (NULL == buffer_p)
+    if (NULL == fgets(line, size, data))
     {
-        fprintf(stderr, "No memory\n");
         return EXIT_FAILURE;
     }
 
-    Buffer buffer = 
-    {
-        .buf = buffer_p,
-        .capacity = CHAR_COUNT,
-        .usage = 0
-    };
-
-    
-}
-
-int grow_buffer(Buffer *buffer)
-{
-    int current_size = length(buffer->buf);
-
-    Buffer *tmp = realloc(buffer->buf, current_size*2);
-    if (NULL == tmp)
-    {
-        fprintf(stderr, "No memory\n");
-        return EXIT_FAILURE;
-    }
-    
-    buffer->buf = tmp;
-
-    int new_capacity = buffer->capacity*2;
-    buffer->capacity = new_capacity;
+    line[strcspn(line, "\r\n")] = '\0';
 
     return 0;
 }
 
-int free_buffer(Buffer *buffer)
+int read_database(FILE *data, People *people)
 {
-    free(buffer->buf);
-    buffer->buf = NULL;
-    buffer->capacity = 0;
-    buffer->usage = 0;
+    if (NULL == data || NULL == people)
+    {
+        fprintf(stderr, "Invalid parameter\n");
+        return EXIT_FAILURE;
+    }
+
+    if (0 != init_people(people))
+    {
+        return EXIT_FAILURE;
+    }
+
+    char name[CHAR_COUNT + 2];
+    char type_str[CHAR_COUNT + 2];
+
+    while (0 == read_line(data, name, sizeof(name)))
+    {
+        Type type;
+
+        if (0 != read_line(data, type_str, sizeof(type_str)))
+        {
+            fprintf(stderr, "Missing type for \"%s\", entry skipped\n", name);
+            break;
+        }
+
+        if (0 != type_from_string(type_str, &type))
+        {
+            fprintf(stderr, "Unknown type \"%s\" for \"%s\", entry skipped\n", type_str, name);
+            continue;
+        }
+
+        if (0 != add_person(people, name, type))
+        {
+            free_people(people);
+            return EXIT_FAILURE;
+        }
+    }
+
+    return 0;
 }
