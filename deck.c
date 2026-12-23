@@ -93,7 +93,12 @@ static int parse_card(const char *text, Card *card)
     static const Suit SUITS[] = {HEART, DIAMOND, CLUB, SPADE};
     static const char *RANK_NAMES[] = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
 
-    const char *suit_pos = text[0] != '\0' ? strchr(SUIT_CHARS, text[0]) : NULL;
+    const char *suit_pos = NULL;
+    if (text[0] != '\0')
+    {
+        suit_pos = strchr(SUIT_CHARS, text[0]);
+    }
+
     if (suit_pos == NULL)
     {
         return EXIT_FAILURE;
