@@ -85,3 +85,101 @@ int add_card(Deck *deck, Card card)
     deck->size++;
     return EXIT_SUCCESS;
 }
+
+// Parses text like "HA", "D10" or "SK" (suit letter followed by rank) into a card.
+static int parse_card(const char *text, Card *card)
+{
+    static const char SUIT_CHARS[] = "HDCS";
+    static const Suit SUITS[] = {HEART, DIAMOND, CLUB, SPADE};
+    static const char *RANK_NAMES[] = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
+
+    const char *suit_pos = text[0] != '\0' ? strchr(SUIT_CHARS, text[0]) : NULL;
+    if (suit_pos == NULL)
+    {
+        return EXIT_FAILURE;
+    }
+
+    for (int rank = ACE; rank <= KING; rank++)
+    {
+        if (strcmp(text + 1, RANK_NAMES[rank]) == 0)
+        {
+            card->suit = SUITS[suit_pos - SUIT_CHARS];
+            card->rank = (Rank)rank;
+            card->value = rank == ACE ? 11 : (rank >= JACK ? 10 : rank + 1);
+            return EXIT_SUCCESS;
+        }
+    }
+    return EXIT_FAILURE;
+}
+
+int load_deck(Deck *deck)
+{
+    char filename[256];
+
+    printf("Name of deck file: ");
+    if (fgets(filename, sizeof filename, stdin) == NULL)
+    {
+        return EXIT_FAILURE;
+    }
+
+    size_t name_len = strcspn(filename, "\n");
+    if (filename[name_len] == '\0') // no newline stored: discard the rest of the line
+    {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF)
+        {
+        }
+    }
+    filename[name_len] = '\0';
+
+    FILE *file = fopen(filename, "r");
+    if (file == NULL)
+    {
+        printf("Could not open \"%s\"\n", filename);
+        return EXIT_FAILURE;
+    }
+
+    // Build into a separate deck so a failed load leaves the current deck untouched.
+    Deck loaded;
+    if (init_deck(&loaded) != EXIT_SUCCESS)
+    {
+        fclose(file);
+        return EXIT_FAILURE;
+    }
+
+    char line[16];
+    int line_number = 0;
+    while (fgets(line, sizeof line, file) != NULL)
+    {
+        line_number++;
+        line[strcspn(line, "\r\n")] = '\0';
+        if (line[0] == '\0') // tolerate blank lines
+        {
+            continue;
+        }
+
+        Card card;
+        if (parse_card(line, &card) != EXIT_SUCCESS || add_card(&loaded, card) != EXIT_SUCCESS)
+        {
+            printf("Invalid card on line %d of \"%s\"\n", line_number, filename);
+            free_deck(&loaded);
+            fclose(file);
+            return EXIT_FAILURE;
+        }
+    }
+    fclose(file);
+
+    if (loaded.size == 0)
+    {
+        printf("\"%s\" contains no cards\n", filename);
+        free_deck(&loaded);
+        return EXIT_FAILURE;
+    }
+
+    shrink_deck(&loaded);
+    free_deck(deck);
+    *deck = loaded;
+
+    printf("Loaded %d cards\n", deck->size);
+    return EXIT_SUCCESS;
+}

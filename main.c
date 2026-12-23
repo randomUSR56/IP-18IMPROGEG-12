@@ -63,7 +63,6 @@ int main(void)
         switch (choice)
         {
         case '1':
-            init_deck(deck_p);
             load_deck(deck_p);
             break;
         case '2':
@@ -79,7 +78,7 @@ int main(void)
         }
     }
 
-    free_deck();
-    set_deck_to_null()
+    free_deck(deck_p);
+    set_deck_to_null(deck_p);
     return 0;
 }

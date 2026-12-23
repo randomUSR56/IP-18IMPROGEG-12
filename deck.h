@@ -1,6 +1,9 @@
 #pragma once
 
 #include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
 #include "card.h"
 
 #define START_CAPACITY 52
